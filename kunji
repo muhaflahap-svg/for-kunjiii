@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Really Sorry ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff6f7;
+      --bg-bottom: #f7e6ee;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #2c1c24;
+      --muted: #6e5260;
+      --accent: #d6456c;
+      --accent-dark: #b33054;
+      --soft: #ffe4ec;
+      --border: rgba(214, 69, 108, 0.18);
+      --shadow: 0 24px 60px rgba(92, 28, 52, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 15% 15%, #ffeef2 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, #f6dce8 0%, transparent 50%),
+                  linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating background hearts */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(214, 69, 108, 0.22);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(28px) scale(1.15) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 34px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .heart-pulse {
+      font-size: 3.2rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .reason-pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .reason-pill span {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .letter-box {
+      background: #fff9fb;
+      border-left: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-align: left;
+      margin-bottom: 28px;
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .letter-box p + p {
+      margin-top: 10px;
+    }
+
+    .actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 56px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    #forgiveBtn {
+      background: linear-gradient(135deg, var(--accent), #e66487);
+      color: #fff;
+      padding: 14px 28px;
+      box-shadow: 0 12px 24px rgba(214, 69, 108, 0.28);
+    }
+
+    #forgiveBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(214, 69, 108, 0.36);
+    }
+
+    #stillMadBtn {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid rgba(110, 82, 96, 0.25);
+      padding: 14px 22px;
+    }
+
+    .response-panel {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff0f4, #ffe5ed);
+      border: 1px solid rgba(214, 69, 108, 0.25);
+      animation: cardEnter 0.45s ease both;
+    }
+
+    .response-panel.show {
+      display: block;
+    }
+
+    .response-panel h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .response-panel p {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .promise-chip {
+      display: inline-block;
+      margin-top: 12px;
+      background: #fff;
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 30px 20px;
+        border-radius: 22px;
+      }
+      .reasons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="badge">💌 A small note just for you</div>
+    <div class="heart-pulse" aria-hidden="true">🥺💗</div>
+    <h1>I’m Really Sorry, <span id="gfName">My Love</span></h1>
+    <p class="subtitle">
+      You mean way more to me than my mistakes. I made this little page because you deserve honesty, patience, and my full attention.
+    </p>
+
+    <div class="reasons">
+      <div class="reason-pill"><span>👂</span>I hear you</div>
+      <div class="reason-pill"><span>🫶</span>I own it</div>
+      <div class="reason-pill"><span>🌱</span>I’ll do better</div>
+    </div>
+
+    <div class="letter-box">
+      <p>Hey,</p>
+      <p>
+        I’m truly sorry for hurting you or making you feel unheard. No excuses—you didn’t deserve that, and seeing you upset hurts me too.
+      </p>
+      <p>
+        Whenever you’re ready, I’d love to talk, listen properly, and make it up to you—even if that starts with your favorite snack and zero rushing.
+      </p>
+    </div>
+
+    <div class="actions" id="actionsArea">
+      <button id="forgiveBtn" type="button">Okay, I forgive you</button>
+      <button id="stillMadBtn" type="button">Still a little mad</button>
+    </div>
+
+    <div class="response-panel" id="responsePanel" role="status" aria-live="polite">
+      <h2 id="responseTitle"></h2>
+      <p id="responseText"></p>
+      <div class="promise-chip" id="responseChip"></div>
+    </div>
+
+    <p class="footer-note">
+      With all my heart, <strong id="myName">Me</strong>
+    </p>
+  </main>
+
+  <script>
+    // Personalize easily right here:
+    const GIRLFRIEND_NAME = "My Love";
+    const YOUR_NAME = "Me";
+
+    document.getElementById("gfName").textContent = kunji pathuuu;
+    document.getElementById("myName").textContent = kuthiraaa;
+
+    // Floating hearts background
+    const heartsLayer = document.getElementById("heartsLayer");
+    const heartSymbols = ["♡", "♥", "💗", "🌸"];
+
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement("div");
+      el.className = "floating-heart";
+      el.textContent = heartSymbols[i % heartSymbols.length];
+      el.style.left = `${Math.random() * 100}%`;
+      el.style.fontSize = `${14 + Math.random() * 18}px`;
+      el.style.animationDuration = `${8 + Math.random() * 8}s`;
+      el.style.animationDelay = `${Math.random() * 7}s`;
+      heartsLayer.appendChild(el);
+    }
+
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const stillMadBtn = document.getElementById("stillMadBtn");
+    const responsePanel = document.getElementById("responsePanel");
+    const responseTitle = document.getElementById("responseTitle");
+    const responseText = document.getElementById("responseText");
+    const responseChip = document.getElementById("responseChip");
+
+    let dodgeCount = 0;
+
+    function showResponse(title, text, chip) {
+      responseTitle.textContent = title;
+      responseText.textContent = text;
+      responseChip.textContent = chip;
+      responsePanel.classList.add("show");
+    }
+
+    forgiveBtn.addEventListener("click", () => {
+      showResponse(
+        "Thank you for always be with me  🥹💖",
+        "I promise to be gentler, listen closer, and show you with actions—not just words i love you kunjiyee.",
+        "for me please: 1 big hug + a kiss"
+      );
+      stillMadBtn.style.display = "none";
+    });
+
+    function nudgeButton() {
+      dodgeCount += 1;
+      if (dodgeCount < 4) {
+        const maxX = 110;
+        const maxY = 48;
+        const x = (Math.random() * 2 - 1) * maxX;
+        const y = (Math.random() * 2 - 1) * maxY;
+        stillMadBtn.style.transform = `translate(${x}px, ${y}px)`;
+      } else {
+        stillMadBtn.style.transform = "translate(0, 0)";
+        showResponse(
+          "Fair enough—take all the time you need 🌷",
+          "I’m not going anywhere. Whenever you’re ready to talk or just sit quietly together, I’m here.",
+          "Zero pressure • Full patience"
+        );
+      }
+    }
+
+    stillMadBtn.addEventListener("mouseenter", nudgeButton);
+    stillMadBtn.addEventListener("click", nudgeButton);
+  </script>
+</body>
+</html>
